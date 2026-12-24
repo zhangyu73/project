@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>炼化一体化 · 三维数字孪生</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 42 44" width="42" height="44" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 2 39 12V32L21 42 3 32V12Z"/><path d="M10 28V18l6-3v16l5 3V11l6 3v17l5-3v-9" /></svg><div>炼化一体化数字孪生<small>REFINERY & PETROCHEMICALS</small></div></div>
+  <nav class="switch" id="views"><button data-view="model" class="on"><i data-lucide="box"></i>三维模型</button><button data-view="picture"><i data-lucide="image"></i>设计图</button></nav>
+  <div class="system"><span class="status">演示数据</span><time></time><button id="fullscreen" title="切换全屏"><i data-lucide="maximize"></i></button></div>
+</header>
+<main>
+  <div id="viewport"></div><div id="picture" hidden><img alt=""></div>
+  <div id="loading">正在加载三维厂区</div>
+  <div id="anchors"></div>
+  <section id="summary">
+    <div class="title"><button id="back" title="返回总览（Esc）" hidden><i data-lucide="arrow-left"></i>返回总览</button><h1>全厂总览</h1><span id="code"></span></div>
+    <div id="metrics"></div>
+  </section>
+  <aside id="detail" hidden></aside>
+  <section id="risk"><nav class="switch"><button data-risk="hazard"><i data-lucide="diamond-alert"></i>重大危险源</button><button data-risk="area"><i data-lucide="scan"></i>风险区域</button><button class="on" data-risk="off">关闭</button></nav><small hidden>分级为演示初值，待安环部核准</small></section>
+  <div id="tools">
+    <button id="plus" title="放大"><i data-lucide="plus"></i></button>
+    <button id="minus" title="缩小"><i data-lucide="minus"></i></button>
+    <button id="home" title="视角复位"><i data-lucide="focus"></i></button>
+    <button id="orbit" title="自动环视"><i data-lucide="rotate-3d"></i></button>
+    <button id="labels" class="on" title="工段标签"><i data-lucide="tags"></i></button>
+  </div>
+  <div id="playback">
+    <button id="play" title="暂停"><i data-lucide="pause"></i></button>
+    <button data-speed="1" class="on">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button>
+  </div>
+  <div id="legend" hidden></div>
+  <div id="hint"><i data-lucide="mouse"></i>拖动旋转 <b>·</b> 滚轮缩放 <b>·</b> 点击装置进入</div>
+  <div id="tooltip" hidden></div>
+</main>
+<footer>
+  <div class="row"><div class="strip-title"><i data-lucide="layout-grid"></i>场景导航 <span id="count"></span></div>
+    <div id="regions"></div>
+    <div class="arrows"><button id="prev" title="上一个场景（←）"><i data-lucide="chevron-left"></i></button><button id="next" title="下一个场景（→）"><i data-lucide="chevron-right"></i></button></div>
+  </div>
+  <div id="reel"></div>
+</footer>
+<script type="module" src="./src/views/dashboard/chem-3d-plant/main.js"></script>
+</body></html>
